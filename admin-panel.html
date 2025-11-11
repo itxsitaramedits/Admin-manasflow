@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - Manas Flow</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff4d4d, #ff9933, #ffd633, #66cc66);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 20px 30px;
+      border-radius: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .header h1 {
+      font-size: 2em;
+      background: linear-gradient(135deg, #ff4d4d, #ff9933);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+    }
+
+    .btn-logout {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ff4d4d, #ff9933);
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-logout:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(255, 77, 77, 0.4);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      padding: 14px 24px;
+      border: none;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 15px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.3s;
+      color: #ff4d4d;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-tab.active {
+      background: linear-gradient(135deg, #ff9933, #ffd633);
+      color: #333;
+    }
+
+    .section {
+      display: none;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-radius: 25px;
+      padding: 30px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+      animation: fadeIn 0.5s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      font-size: 2em;
+      background: linear-gradient(135deg, #ff9933, #ffd633);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 25px;
+      font-weight: 700;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: 600;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid rgba(255, 153, 51, 0.2);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.9);
+      font-size: 16px;
+      transition: all 0.3s;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #ff9933;
+      box-shadow: 0 0 15px rgba(255, 153, 51, 0.3);
+    }
+
+    .btn {
+      padding: 14px 28px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ff9933, #ffd633);
+      color: #333;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin: 5px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 153, 51, 0.4);
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #ff4d4d, #ff9933);
+      color: white;
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #66cc66, #ffd633);
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 20px;
+      border-radius: 15px;
+      margin: 15px 0;
+      border-left: 5px solid #ff9933;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 1.3em;
+      font-weight: 700;
+      color: #ff4d4d;
+    }
+
+    .success, .error {
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      display: none;
+      font-weight: 500;
+    }
+
+    .success {
+      background: rgba(102, 204, 102, 0.15);
+      color: #2a7;
+      border-left: 4px solid #66cc66;
+    }
+
+    .error {
+      background: rgba(255, 77, 77, 0.15);
+      color: #c33;
+      border-left: 4px solid #ff4d4d;
+    }
+
+    .image-input-group {
+      margin-top: 10px;
+    }
+
+    .image-input-item {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .day-builder {
+      background: rgba(255, 153, 51, 0.05);
+      padding: 20px;
+      border-radius: 12px;
+      margin: 15px 0;
+    }
+
+    .day-header {
+      font-weight: 700;
+      color: #ff9933;
+      margin-bottom: 10px;
+      font-size: 1.1em;
+    }
+
+    .task-builder {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 10px 0;
+      border: 2px solid rgba(255, 153, 51, 0.2);
+    }
+
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .nav-tabs {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>⚙ ADMIN CONTROL PANEL</h1>
+    <button class="btn-logout" onclick="logout()">⤴ Logout</button>
+  </div>
+
+  <div class="container">
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="switchSection('about')">✦ About</button>
+      <button class="nav-tab" onclick="switchSection('mantras')">☀ Mantras</button>
+      <button class="nav-tab" onclick="switchSection('yoga')">♻ Yoga</button>
+      <button class="nav-tab" onclick="switchSection('challenges')">⚙ Challenges</button>
+      <button class="nav-tab" onclick="switchSection('quotes')">✍ Quotes</button>
+      <button class="nav-tab" onclick="switchSection('notifications')">❖ Notifications</button>
+    </div>
+
+    <!-- About Section -->
+    <div id="aboutSection" class="section active">
+      <h2 class="section-title">✦ Manage About Content</h2>
+      <div id="aboutSuccess" class="success"></div>
+      <div id="aboutError" class="error"></div>
+
+      <form id="aboutForm">
+        <div class="form-group">
+          <label>Mission Statement</label>
+          <textarea id="aboutMission" placeholder="Our mission..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Vision Statement</label>
+          <textarea id="aboutVision" placeholder="Our vision..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Founder's Message</label>
+          <textarea id="aboutFounder" placeholder="Message from founder..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Flow Philosophy Quote</label>
+          <textarea id="aboutPhilosophy" placeholder="Inspirational philosophy..."></textarea>
+        </div>
+        <button type="submit" class="btn">Save About Content</button>
+      </form>
+    </div>
+
+    <!-- Mantras Section -->
+    <div id="mantrasSection" class="section">
+      <h2 class="section-title">☀ Manage Mantras</h2>
+      <div id="mantrasSuccess" class="success"></div>
+      <div id="mantrasError" class="error"></div>
+
+      <button class="btn btn-success" onclick="showMantraForm()">+ Add New Mantra</button>
+
+      <div id="mantraFormDiv" style="display:none; margin-top:20px;">
+        <form id="mantraForm">
+          <input type="hidden" id="mantraId">
+          <div class="form-group">
+            <label>Mantra Name</label>
+            <input type="text" id="mantraName" placeholder="e.g., Om Namah Shivaya" required>
+          </div>
+          <div class="form-group">
+            <label>Mantra Text</label>
+            <textarea id="mantraText" placeholder="Full mantra text..." required></textarea>
+          </div>
+          <button type="submit" class="btn">Save Mantra</button>
+          <button type="button" class="btn btn-danger" onclick="cancelMantraForm()">Cancel</button>
+        </form>
+      </div>
+
+      <div id="mantrasList"></div>
+    </div>
+
+    <!-- Yoga Section -->
+    <div id="yogaSection" class="section">
+      <h2 class="section-title">♻ Manage Yoga Poses</h2>
+      <div id="yogaSuccess" class="success"></div>
+      <div id="yogaError" class="error"></div>
+
+      <button class="btn btn-success" onclick="showYogaForm()">+ Add New Yoga Pose</button>
+
+      <div id="yogaFormDiv" style="display:none; margin-top:20px;">
+        <form id="yogaForm">
+          <input type="hidden" id="yogaId">
+          <div class="form-group">
+            <label>Pose Name</label>
+            <input type="text" id="yogaName" placeholder="e.g., Surya Namaskar" required>
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="yogaDescription" placeholder="Benefits and instructions..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label>Image URLs (up to 10)</label>
+            <div id="yogaImagesContainer"></div>
+            <button type="button" class="btn" onclick="addYogaImage()">+ Add Image URL</button>
+          </div>
+          <button type="submit" class="btn">Save Yoga Pose</button>
+          <button type="button" class="btn btn-danger" onclick="cancelYogaForm()">Cancel</button>
+        </form>
+      </div>
+
+      <div id="yogaList"></div>
+    </div>
+
+    <!-- Challenges Section -->
+    <div id="challengesSection" class="section">
+      <h2 class="section-title">⚙ Manage Challenges</h2>
+      <div id="challengesSuccess" class="success"></div>
+      <div id="challengesError" class="error"></div>
+
+      <button class="btn btn-success" onclick="showChallengeForm()">+ Add New Challenge</button>
+
+      <div id="challengeFormDiv" style="display:none; margin-top:20px;">
+        <form id="challengeForm">
+          <input type="hidden" id="challengeId">
+          <div class="form-group">
+            <label>Challenge Name</label>
+            <input type="text" id="challengeName" placeholder="e.g., 21 Days Meditation" required>
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="challengeDescription" placeholder="Challenge description..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label>Total Days</label>
+            <input type="number" id="challengeDays" min="1" max="365" placeholder="21" required>
+          </div>
+          <button type="button" class="btn" onclick="generateDays()">Generate Days</button>
+          <div id="daysBuilder"></div>
+          <button type="submit" class="btn">Save Challenge</button>
+          <button type="button" class="btn btn-danger" onclick="cancelChallengeForm()">Cancel</button>
+        </form>
+      </div>
+
+      <div id="challengesList"></div>
+    </div>
+
+    <!-- Quotes Section -->
+    <div id="quotesSection" class="section">
+      <h2 class="section-title">✍ Manage Quotes</h2>
+      <div id="quotesSuccess" class="success"></div>
+      <div id="quotesError" class="error"></div>
+
+      <button class="btn btn-success" onclick="showQuoteForm()">+ Add New Quote</button>
+
+      <div id="quoteFormDiv" style="display:none; margin-top:20px;">
+        <form id="quoteForm">
+          <input type="hidden" id="quoteId">
+          <div class="form-group">
+            <label>Quote Text</label>
+            <textarea id="quoteText" placeholder="Inspirational quote..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label>Author</label>
+            <input type="text" id="quoteAuthor" placeholder="e.g., Buddha" required>
+          </div>
+          <button type="submit" class="btn">Save Quote</button>
+          <button type="button" class="btn btn-danger" onclick="cancelQuoteForm()">Cancel</button>
+        </form>
+      </div>
+
+      <div id="quotesList"></div>
+    </div>
+
+    <!-- Notifications Section -->
+    <div id="notificationsSection" class="section">
+      <h2 class="section-title">❖ Manage Notifications</h2>
+      <div id="notifSuccess" class="success"></div>
+      <div id="notifError" class="error"></div>
+
+      <button class="btn btn-success" onclick="showNotifForm()">+ Add New Notification</button>
+
+      <div id="notifFormDiv" style="display:none; margin-top:20px;">
+        <form id="notifForm">
+          <input type="hidden" id="notifId">
+          <div class="form-group">
+            <label>Notification Message</label>
+            <textarea id="notifMessage" placeholder="Important message for users..." required></textarea>
+          </div>
+          <button type="submit" class="btn">Save Notification</button>
+          <button type="button" class="btn btn-danger" onclick="cancelNotifForm()">Cancel</button>
+        </form>
+      </div>
+
+      <div id="notifList"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
+    import { getAuth, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js';
+    import { getDatabase, ref, set, get, push, remove, onValue } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB-8F4Ja6iWJNCli6OqnyuvRScXI5MHVkk",
+      authDomain: "useful-life.firebaseapp.com",
+      databaseURL: "https://useful-life-default-rtdb.firebaseio.com",
+      projectId: "useful-life",
+      storageBucket: "useful-life.firebasestorage.app",
+      messagingSenderId: "598259358855",
+      appId: "1:598259358855:web:080fb89d7bda4788802c22"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    let yogaImages = [];
+    let challengeDaysData = {};
+
+    // Check admin auth
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        window.location.href = 'admin-login.html';
+        return;
+      }
+
+      const adminRef = ref(db, `admin/auth/${user.uid}`);
+      const snapshot = await get(adminRef);
+      if (!snapshot.exists()) {
+        await signOut(auth);
+        window.location.href = 'admin-login.html';
+        return;
+      }
+
+      loadAllData();
+    });
+
+    window.logout = async () => {
+      if (confirm('Logout from admin panel?')) {
+        await signOut(auth);
+        window.location.href = 'admin-login.html';
+      }
+    };
+
+    window.switchSection = (section) => {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      
+      document.getElementById(section + 'Section').classList.add('active');
+      event.target.classList.add('active');
+    };
+
+    function showMessage(section, type, message) {
+      const element = document.getElementById(section + (type === 'success' ? 'Success' : 'Error'));
+      element.textContent = message;
+      element.style.display = 'block';
+      setTimeout(() => element.style.display = 'none', 4000);
+    }
+
+    function loadAllData() {
+      loadAbout();
+      loadMantras();
+      loadYoga();
+      loadChallenges();
+      loadQuotes();
+      loadNotifications();
+    }
+
+    // ========== ABOUT ==========
+    function loadAbout() {
+      const aboutRef = ref(db, 'admin/about');
+      onValue(aboutRef, (snapshot) => {
+        if (snapshot.exists()) {
+          const data = snapshot.val();
+          document.getElementById('aboutMission').value = data.mission || '';
+          document.getElementById('aboutVision').value = data.vision || '';
+          document.getElementById('aboutFounder').value = data.founder || '';
+          document.getElementById('aboutPhilosophy').value = data.philosophy || '';
+        }
+      });
+    }
+
+    document.getElementById('aboutForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await set(ref(db, 'admin/about'), {
+          mission: document.getElementById('aboutMission').value,
+          vision: document.getElementById('aboutVision').value,
+          founder: document.getElementById('aboutFounder').value,
+          philosophy: document.getElementById('aboutPhilosophy').value
+        });
+        showMessage('about', 'success', 'About content saved!');
+      } catch (error) {
+        showMessage('about', 'error', error.message);
+      }
+    });
+
+    // ========== MANTRAS ==========
+    window.showMantraForm = () => {
+      document.getElementById('mantraFormDiv').style.display = 'block';
+      document.getElementById('mantraForm').reset();
+      document.getElementById('mantraId').value = '';
+    };
+
+    window.cancelMantraForm = () => {
+      document.getElementById('mantraFormDiv').style.display = 'none';
+    };
+
+    function loadMantras() {
+      const mantrasRef = ref(db, 'admin/mantras');
+      onValue(mantrasRef, (snapshot) => {
+        const list = document.getElementById('mantrasList');
+        list.innerHTML = '';
+        
+        if (snapshot.exists()) {
+          Object.entries(snapshot.val()).forEach(([id, mantra]) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+              <div class="card-header">
+                <div class="card-title">${escapeHtml(mantra.name)}</div>
+                <div>
+                  <button class="btn" onclick="editMantra('${id}')">Edit</button>
+                  <button class="btn btn-danger" onclick="deleteMantra('${id}')">Delete</button>
+                </div>
+              </div>
+              <p style="font-style:italic;color:#666;">"${escapeHtml(mantra.text)}"</p>
+            `;
+            list.appendChild(card);
+          });
+        }
+      });
+    }
+
+    document.getElementById('mantraForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('mantraId').value || push(ref(db, 'admin/mantras')).key;
+      
+      try {
+        await set(ref(db, `admin/mantras/${id}`), {
+          name: document.getElementById('mantraName').value,
+          text: document.getElementById('mantraText').value
+        });
+        showMessage('mantras', 'success', 'Mantra saved!');
+        cancelMantraForm();
+      } catch (error) {
+        showMessage('mantras', 'error', error.message);
+      }
+    });
+
+    window.editMantra = async (id) => {
+      const snapshot = await get(ref(db, `admin/mantras/${id}`));
+      if (snapshot.exists()) {
+        const data = snapshot.val();
+        document.getElementById('mantraId').value = id;
+        document.getElementById('mantraName').value = data.name;
+        document.getElementById('mantraText').value = data.text;
+        showMantraForm();
+      }
+    };
+
+    window.deleteMantra = async (id) => {
+      if (confirm('Delete this mantra?')) {
+        await remove(ref(db, `admin/mantras/${id}`));
+        showMessage('mantras', 'success', 'Mantra deleted!');
+      }
+    };
+
+    // ========== YOGA ==========
+    window.showYogaForm = () => {
+      document.getElementById('yogaFormDiv').style.display = 'block';
+      document.getElementById('yogaForm').reset();
+      document.getElementById('yogaId').value = '';
+      yogaImages = [''];
+      renderYogaImages();
+    };
+
+    window.cancelYogaForm = () => {
+      document.getElementById('yogaFormDiv').style.display = 'none';
+    };
+
+    window.addYogaImage = () => {
+      if (yogaImages.length < 10) {
+        yogaImages.push('');
+        renderYogaImages();
+      }
+    };
+
+    function renderYogaImages() {
+      const container = document.getElementById('yogaImagesContainer');
+      container.innerHTML = '';
+      
+      yogaImages.forEach((img, index) => {
+        const div = document.createElement('div');
+        div.className = 'image-input-item';
+        div.innerHTML = `
+          <input type="url" placeholder="Image URL ${index + 1}" value="${img}" onchange="updateYogaImage(${index}, this.value)" style="flex:1;">
+          <button type="button" class="btn btn-danger" onclick="removeYogaImage(${index})">×</button>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    window.updateYogaImage = (index, value) => {
+      yogaImages[index] = value;
+    };
+
+    window.removeYogaImage = (index) => {
+      yogaImages.splice(index, 1);
+      renderYogaImages();
+    };
+
+    function loadYoga() {
+      const yogaRef = ref(db, 'admin/yoga');
+      onValue(yogaRef, (snapshot) => {
+        const list = document.getElementById('yogaList');
+        list.innerHTML = '';
+        
+        if (snapshot.exists()) {
+          Object.entries(snapshot.val()).forEach(([id, pose]) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+              <div class="card-header">
+                <div class="card-title">${escapeHtml(pose.name)}</div>
+                <div>
+                  <button class="btn" onclick="editYoga('${id}')">Edit</button>
+                  <button class="btn btn-danger" onclick="deleteYoga('${id}')">Delete</button>
+                </div>
+              </div>
+              <p style="color:#666;">${escapeHtml(pose.description)}</p>
+            `;
+            list.appendChild(card);
+          });
+        }
+      });
+    }
+
+    document.getElementById('yogaForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('yogaId').value || push(ref(db, 'admin/yoga')).key;
+      
+      try {
+        await set(ref(db, `admin/yoga/${id}`), {
+          name: document.getElementById('yogaName').value,
+          description: document.getElementById('yogaDescription').value,
+          images: yogaImages.filter(img => img.trim() !== '')
+        });
+        showMessage('yoga', 'success', 'Yoga pose saved!');
+        cancelYogaForm();
+      } catch (error) {
+        showMessage('yoga', 'error', error.message);
+      }
+    });
+
+    window.editYoga = async (id) => {
+      const snapshot = await get(ref(db, `admin/yoga/${id}`));
+      if (snapshot.exists()) {
+        const data = snapshot.val();
+        document.getElementById('yogaId').value = id;
+        document.getElementById('yogaName').value = data.name;
+        document.getElementById('yogaDescription').value = data.description;
+        yogaImages = data.images || [''];
+        renderYogaImages();
+        showYogaForm();
+      }
+    };
+
+    window.deleteYoga = async (id) => {
+      if (confirm('Delete this yoga pose?')) {
+        await remove(ref(db, `admin/yoga/${id}`));
+        showMessage('yoga', 'success', 'Yoga pose deleted!');
+      }
+    };
+
+    // ========== CHALLENGES ==========
+    window.showChallengeForm = () => {
+      document.getElementById('challengeFormDiv').style.display = 'block';
+      document.getElementById('challengeForm').reset();
+      document.getElementById('challengeId').value = '';
+      challengeDaysData = {};
+      document.getElementById('daysBuilder').innerHTML = '';
+    };
+
+    window.cancelChallengeForm = () => {
+      document.getElementById('challengeFormDiv').style.display = 'none';
+    };
+
+    window.generateDays = () => {
+      const days = parseInt(document.getElementById('challengeDays').value);
+      if (!days || days < 1) {
+        showMessage('challenges', 'error', 'Enter valid number of days');
+        return;
+      }
+
+      const builder = document.getElementById('daysBuilder');
+      builder.innerHTML = '';
+
+      for (let i = 1; i <= days; i++) {
+        if (!challengeDaysData[i]) challengeDaysData[i] = { items: {} };
+
+        const dayDiv = document.createElement('div');
+        dayDiv.className = 'day-builder';
+        dayDiv.innerHTML = `
+          <div class="day-header">Day ${i}</div>
+          <div id="day${i}tasks"></div>
+          <button type="button" class="btn" onclick="addChallengeTask(${i})">+ Add Task</button>
+        `;
+        builder.appendChild(dayDiv);
+        renderChallengeTasks(i);
+      }
+    };
+
+    function renderChallengeTasks(day) {
+      const container = document.getElementById(`day${day}tasks`);
+      container.innerHTML = '';
+
+      if (challengeDaysData[day] && challengeDaysData[day].items) {
+        Object.entries(challengeDaysData[day].items).forEach(([taskId, task]) => {
+          const div = document.createElement('div');
+          div.className = 'task-builder';
+          div.innerHTML = `
+            <input type="text" placeholder="Task name" value="${escapeHtml(task.name)}" onchange="updateChallengeTask(${day}, '${taskId}', 'name', this.value)" style="margin-bottom:10px;">
+            <input type="text" placeholder="Task description" value="${escapeHtml(task.description)}" onchange="updateChallengeTask(${day}, '${taskId}', 'description', this.value)">
+            <button type="button" class="btn btn-danger" onclick="removeChallengeTask(${day}, '${taskId}')" style="margin-top:10px;">Remove</button>
+          `;
+          container.appendChild(div);
+        });
+      }
+    }
+
+    window.addChallengeTask = (day) => {
+      const taskId = 'task_' + Date.now();
+      if (!challengeDaysData[day].items) challengeDaysData[day].items = {};
+      challengeDaysData[day].items[taskId] = { name: '', description: '' };
+      renderChallengeTasks(day);
+    };
+
+    window.updateChallengeTask = (day, taskId, field, value) => {
+      challengeDaysData[day].items[taskId][field] = value;
+    };
+
+    window.removeChallengeTask = (day, taskId) => {
+      delete challengeDaysData[day].items[taskId];
+      renderChallengeTasks(day);
+    };
+
+    function loadChallenges() {
+      const challengesRef = ref(db, 'admin/challenges');
+      onValue(challengesRef, (snapshot) => {
+        const list = document.getElementById('challengesList');
+        list.innerHTML = '';
+        
+        if (snapshot.exists()) {
+          Object.entries(snapshot.val()).forEach(([id, challenge]) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+              <div class="card-header">
+                <div class="card-title">${escapeHtml(challenge.name)}</div>
+                <div>
+                  <button class="btn" onclick="editChallenge('${id}')">Edit</button>
+                  <button class="btn btn-danger" onclick="deleteChallenge('${id}')">Delete</button>
+                </div>
+              </div>
+              <p style="color:#666;">${escapeHtml(challenge.description)} - ${challenge.totalDays} days</p>
+            `;
+            list.appendChild(card);
+          });
+        }
+      });
+    }
+
+    document.getElementById('challengeForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('challengeId').value || push(ref(db, 'admin/challenges')).key;
+      
+      try {
+        await set(ref(db, `admin/challenges/${id}`), {
+          name: document.getElementById('challengeName').value,
+          description: document.getElementById('challengeDescription').value,
+          totalDays: parseInt(document.getElementById('challengeDays').value),
+          tasks: challengeDaysData
+        });
+        showMessage('challenges', 'success', 'Challenge saved!');
+        cancelChallengeForm();
+      } catch (error) {
+        showMessage('challenges', 'error', error.message);
+      }
+    });
+
+    window.editChallenge = async (id) => {
+      const snapshot = await get(ref(db, `admin/challenges/${id}`));
+      if (snapshot.exists()) {
+        const data = snapshot.val();
+        document.getElementById('challengeId').value = id;
+        document.getElementById('challengeName').value = data.name;
+        document.getElementById('challengeDescription').value = data.description;
+        document.getElementById('challengeDays').value = data.totalDays;
+        challengeDaysData = data.tasks || {};
+        generateDays();
+        showChallengeForm();
+      }
+    };
+
+    window.deleteChallenge = async (id) => {
+      if (confirm('Delete this challenge?')) {
+        await remove(ref(db, `admin/challenges/${id}`));
+        showMessage('challenges', 'success', 'Challenge deleted!');
+      }
+    };
+
+    // ========== QUOTES ==========
+    window.showQuoteForm = () => {
+      document.getElementById('quoteFormDiv').style.display = 'block';
+      document.getElementById('quoteForm').reset();
+      document.getElementById('quoteId').value = '';
+    };
+
+    window.cancelQuoteForm = () => {
+      document.getElementById('quoteFormDiv').style.display = 'none';
+    };
+
+    function loadQuotes() {
+      const quotesRef = ref(db, 'admin/quotes');
+      onValue(quotesRef, (snapshot) => {
+        const list = document.getElementById('quotesList');
+        list.innerHTML = '';
+        
+        if (snapshot.exists()) {
+          Object.entries(snapshot.val()).forEach(([id, quote]) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+              <div class="card-header">
+                <div class="card-title">${escapeHtml(quote.author)}</div>
+                <div>
+                  <button class="btn" onclick="editQuote('${id}')">Edit</button>
+                  <button class="btn btn-danger" onclick="deleteQuote('${id}')">Delete</button>
+                </div>
+              </div>
+              <p style="font-style:italic;color:#666;">"${escapeHtml(quote.text)}"</p>
+            `;
+            list.appendChild(card);
+          });
+        }
+      });
+    }
+
+    document.getElementById('quoteForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('quoteId').value || push(ref(db, 'admin/quotes')).key;
+      
+      try {
+        await set(ref(db, `admin/quotes/${id}`), {
+          text: document.getElementById('quoteText').value,
+          author: document.getElementById('quoteAuthor').value
+        });
+        showMessage('quotes', 'success', 'Quote saved!');
+        cancelQuoteForm();
+      } catch (error) {
+        showMessage('quotes', 'error', error.message);
+      }
+    });
+
+    window.editQuote = async (id) => {
+      const snapshot = await get(ref(db, `admin/quotes/${id}`));
+      if (snapshot.exists()) {
+        const data = snapshot.val();
+        document.getElementById('quoteId').value = id;
+        document.getElementById('quoteText').value = data.text;
+        document.getElementById('quoteAuthor').value = data.author;
+        showQuoteForm();
+      }
+    };
+
+    window.deleteQuote = async (id) => {
+      if (confirm('Delete this quote?')) {
+        await remove(ref(db, `admin/quotes/${id}`));
+        showMessage('quotes', 'success', 'Quote deleted!');
+      }
+    };
+
+    // ========== NOTIFICATIONS ==========
+    window.showNotifForm = () => {
+      document.getElementById('notifFormDiv').style.display = 'block';
+      document.getElementById('notifForm').reset();
+      document.getElementById('notifId').value = '';
+    };
+
+    window.cancelNotifForm = () => {
+      document.getElementById('notifFormDiv').style.display = 'none';
+    };
+
+    function loadNotifications() {
+      const notifRef = ref(db, 'admin/notifications');
+      onValue(notifRef, (snapshot) => {
+        const list = document.getElementById('notifList');
+        list.innerHTML = '';
+        
+        if (snapshot.exists()) {
+          Object.entries(snapshot.val()).forEach(([id, notif]) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+              <div class="card-header">
+                <div class="card-title">Notification</div>
+                <div>
+                  <button class="btn" onclick="editNotif('${id}')">Edit</button>
+                  <button class="btn btn-danger" onclick="deleteNotif('${id}')">Delete</button>
+                </div>
+              </div>
+              <p style="color:#666;">${escapeHtml(notif.message)}</p>
+            `;
+            list.appendChild(card);
+          });
+        }
+      });
+    }
+
+    document.getElementById('notifForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('notifId').value || push(ref(db, 'admin/notifications')).key;
+      
+      try {
+        await set(ref(db, `admin/notifications/${id}`), {
+          message: document.getElementById('notifMessage').value
+        });
+        showMessage('notif', 'success', 'Notification saved!');
+        cancelNotifForm();
+      } catch (error) {
+        showMessage('notif', 'error', error.message);
+      }
+    });
+
+    window.editNotif = async (id) => {
+      const snapshot = await get(ref(db, `admin/notifications/${id}`));
+      if (snapshot.exists()) {
+        const data = snapshot.val();
+        document.getElementById('notifId').value = id;
+        document.getElementById('notifMessage').value = data.message;
+        showNotifForm();
+      }
+    };
+
+    window.deleteNotif = async (id) => {
+      if (confirm('Delete this notification?')) {
+        await remove(ref(db, `admin/notifications/${id}`));
+        showMessage('notif', 'success', 'Notification deleted!');
+      }
+    };
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>

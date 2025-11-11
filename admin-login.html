@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login - Manas Flow</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff4d4d, #ff9933, #ffd633, #66cc66);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-radius: 25px;
+      padding: 40px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .logo h1 {
+      font-size: 2.8em;
+      background: linear-gradient(135deg, #ff4d4d, #ff9933);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #666;
+      font-size: 1em;
+      margin-bottom: 30px;
+      font-weight: 600;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 14px;
+      border: none;
+      background: rgba(255, 77, 77, 0.15);
+      border-radius: 15px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.3s;
+      color: #ff4d4d;
+    }
+
+    .tab.active {
+      background: linear-gradient(135deg, #ff4d4d, #ff9933);
+      color: white;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: 500;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px;
+      border: 2px solid rgba(255, 77, 77, 0.2);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.9);
+      font-size: 16px;
+      transition: all 0.3s;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #ff9933;
+      box-shadow: 0 0 20px rgba(255, 153, 51, 0.3);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #ff9933, #ffd633);
+      color: #333;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 10px;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(255, 153, 51, 0.5);
+    }
+
+    .error, .success {
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      display: none;
+      font-size: 14px;
+    }
+
+    .error {
+      background: rgba(255, 77, 77, 0.15);
+      color: #c33;
+      border-left: 4px solid #ff4d4d;
+    }
+
+    .success {
+      background: rgba(102, 204, 102, 0.15);
+      color: #2a7;
+      border-left: 4px solid #66cc66;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .back-link {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .back-link a {
+      color: #ff9933;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .back-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="glass-card">
+    <div class="logo">
+      <h1>⚙ ADMIN PANEL</h1>
+    </div>
+    <p class="subtitle">Manas Flow Control Center</p>
+
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('login')">Login</button>
+      <button class="tab" onclick="switchTab('signup')">Create Admin</button>
+    </div>
+
+    <div id="error" class="error"></div>
+    <div id="success" class="success"></div>
+
+    <!-- Login Form -->
+    <form id="loginForm">
+      <div class="form-group">
+        <label>Admin Email</label>
+        <input type="email" id="loginEmail" placeholder="admin@manasflow.com" required>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn">⚙ Access Admin Panel</button>
+    </form>
+
+    <!-- Signup Form -->
+    <form id="signupForm" class="hidden">
+      <div class="form-group">
+        <label>Admin Email</label>
+        <input type="email" id="signupEmail" placeholder="admin@manasflow.com" required>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="signupPassword" placeholder="Min 6 characters" required>
+      </div>
+      <div class="form-group">
+        <label>Admin Secret Code</label>
+        <input type="text" id="secretCode" placeholder="Enter admin creation code" required>
+      </div>
+      <button type="submit" class="btn">✦ Create Admin Account</button>
+    </form>
+
+    <div class="back-link">
+      <a href="index.html">← Back to User Login</a>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
+    import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js';
+    import { getDatabase, ref, set, get } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB-8F4Ja6iWJNCli6OqnyuvRScXI5MHVkk",
+      authDomain: "useful-life.firebaseapp.com",
+      databaseURL: "https://useful-life-default-rtdb.firebaseio.com",
+      projectId: "useful-life",
+      storageBucket: "useful-life.firebasestorage.app",
+      messagingSenderId: "598259358855",
+      appId: "1:598259358855:web:080fb89d7bda4788802c22"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    const ADMIN_SECRET = "MANASFLOW2024"; // Secret code for admin creation
+
+    // Check if already logged in as admin
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        const adminRef = ref(db, `admin/auth/${user.uid}`);
+        const snapshot = await get(adminRef);
+        if (snapshot.exists()) {
+          window.location.href = 'admin-panel.html';
+        }
+      }
+    });
+
+    window.switchTab = (tab) => {
+      const loginForm = document.getElementById('loginForm');
+      const signupForm = document.getElementById('signupForm');
+      const tabs = document.querySelectorAll('.tab');
+
+      tabs.forEach(t => t.classList.remove('active'));
+
+      if (tab === 'login') {
+        loginForm.classList.remove('hidden');
+        signupForm.classList.add('hidden');
+        tabs[0].classList.add('active');
+      } else {
+        loginForm.classList.add('hidden');
+        signupForm.classList.remove('hidden');
+        tabs[1].classList.add('active');
+      }
+    };
+
+    function showMessage(type, message) {
+      const errorDiv = document.getElementById('error');
+      const successDiv = document.getElementById('success');
+
+      if (type === 'error') {
+        errorDiv.textContent = message;
+        errorDiv.style.display = 'block';
+        setTimeout(() => errorDiv.style.display = 'none', 5000);
+      } else {
+        successDiv.textContent = message;
+        successDiv.style.display = 'block';
+        setTimeout(() => successDiv.style.display = 'none', 3000);
+      }
+    }
+
+    // Admin Login
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+
+      try {
+        const userCredential = await signInWithEmailAndPassword(auth, email, password);
+        const user = userCredential.user;
+
+        const adminRef = ref(db, `admin/auth/${user.uid}`);
+        const snapshot = await get(adminRef);
+
+        if (snapshot.exists()) {
+          showMessage('success', 'Access granted! Redirecting...');
+          setTimeout(() => window.location.href = 'admin-panel.html', 1000);
+        } else {
+          await auth.signOut();
+          showMessage('error', 'Not authorized as admin');
+        }
+      } catch (error) {
+        showMessage('error', error.message);
+      }
+    });
+
+    // Admin Signup
+    document.getElementById('signupForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('signupEmail').value.trim();
+      const password = document.getElementById('signupPassword').value;
+      const secretCode = document.getElementById('secretCode').value;
+
+      if (secretCode !== ADMIN_SECRET) {
+        showMessage('error', 'Invalid admin secret code');
+        return;
+      }
+
+      if (password.length < 6) {
+        showMessage('error', 'Password must be at least 6 characters');
+        return;
+      }
+
+      try {
+        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+        const user = userCredential.user;
+
+        await set(ref(db, `admin/auth/${user.uid}`), {
+          email: email,
+          createdAt: new Date().toISOString(),
+          role: 'admin'
+        });
+
+        showMessage('success', 'Admin account created! Redirecting...');
+        setTimeout(() => window.location.href = 'admin-panel.html', 1000);
+      } catch (error) {
+        showMessage('error', error.message);
+      }
+    });
+  </script>
+</body>
+</html>
